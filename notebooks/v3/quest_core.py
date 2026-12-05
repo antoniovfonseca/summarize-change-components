@@ -1,5 +1,5 @@
 """
-QUEST core engine: Quantity, Exchange and Shift Through Time.
+QUEST core engine: Quantity, Exchange, Shift, and Trajectories.
 
 Shared computation used by the QUEST notebooks. A single pass over the
 raster blocks reads each block from every year once and computes the

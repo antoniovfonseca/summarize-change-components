@@ -12,14 +12,16 @@ This repository contains the implementation and data associated with the researc
 
 **What is QUEST:**
 
-QUEST, which stands for Quantity, Exchange and Shift Through Time, is a framework that summarizes how the classes of a time series of categorical maps change. QUEST computes four analyses:
+QUEST, which stands for Quantity, Exchange, Shift, and Trajectories, is a framework that summarizes how the classes of a time series of categorical maps change. QUEST computes four analyses:
 
 1. **Class size:** the number of locations of each class at each time point.
 2. **Number of changes:** the number of times each location changes class during the time series, summarized for each time interval, for the whole time series and as a map.
 3. **Trajectories:** the classification of each location into one of five patterns of change during the time series: stable, stable with alternation, direct extent change, extent change with alternation, and extent change with no direct transition.
 4. **Change components:** the decomposition of change into five components, Quantity, Allocation Exchange, Allocation Shift, Alternation Exchange and Alternation Shift, for the whole time series, during each time interval and for each class.
 
-**Data Description:**
+**Data of the Transactions in GIS article:**
+
+The [Transactions in GIS article](https://doi.org/10.1111/tgis.70136) illustrates the concepts with land cover maps of western Bahia, Brazil:
 - **Source:** [MapBiomas Project](https://brasil.mapbiomas.org/en/)
 - **Coverage:** Western Bahia, Brazil, 5-year time intervals from 1990 to 2020.
 - **Resolution and Format:** TIF files at 30m resolution.
@@ -29,7 +31,7 @@ QUEST, which stands for Quantity, Exchange and Shift Through Time, is a framewor
 
 **Dataset:**
 
-The dataset used in this study is available in the Zenodo repository. You can access it [here](https://doi.org/10.5281/zenodo.15106894).
+The dataset of the article is available in the Zenodo repository. You can access it [here](https://doi.org/10.5281/zenodo.15106894).
 
 ---
 ## Notebooks
