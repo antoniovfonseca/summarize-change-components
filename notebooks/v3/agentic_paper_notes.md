@@ -1314,6 +1314,86 @@ evidence gathered so far. Entries that are not yet tested say so.
   15,668 of 15,684 checked numbers with a source in the tool results,
   99.9%.
 
+### 4am. Answers to the open checks of the paper, from the six final runs
+
+- Checked numbers without a source in western Bahia, 3 per agent run:
+  - `gemini-3.5-flash-lite`: "50,49.96" km² in the question on gain and
+    loss, repetition 1, and in the question on how Savanna Formation
+    changed, repetition 2; "2,959,519.50" ha in the map of the number of
+    changes, repetition 1. All three are digits dropped or shifted when
+    copying a long number.
+  - `gemini-3.1-flash-lite`: "0.09" ha in the trajectories in each time
+    interval, repetition 1, a correct conversion of 900 m² that no tool
+    returned; "167,452,773" locations and "79.8477" % in the share of
+    locations with no change between 1995 and 2005, repetition 2,
+    arithmetic by the model.
+- Wrong numbers that passed the grounding check in western Bahia: the two
+  "1,165,316.54" ha of the area of Savanna Formation in 1990, both
+  repetitions with `gemini-3.5-flash-lite`. The number lies within 0.1% of
+  the sum of three values of one column of locations, 847,669 + 93,593 +
+  223,861 = 1,165,123, which the check accepts as a sum of at most three
+  numbers of one column. Both answers failed the reference numbers score.
+  No other wrong number passed the grounding check among the Bahia answers
+  that failed or were flagged; the answers scored as correct were not read
+  one by one.
+- No agent answer with checked numbers, in the six runs, was given without
+  a call to an analysis tool.
+- Automatic scores that failed in each of the 20 failed agent answers:
+
+| Dataset | Model | Question | Repetition | Failed scores |
+|---|---|---|---|---|
+| VCR | gemini-3.5-flash-lite | Change components by class, 1994 to 2003 | 1 | numbers with a source |
+| VCR | gemini-3.5-flash-lite | Overall change components of 1994–2003 against 2003–2021 | 2 | numbers with a source |
+| VCR | gemini-3.5-flash-lite | Question in Spanish | 2 | language |
+| PIE | gemini-3.5-flash-lite | Change components by class, 1994 to 2003, answered with a table | 1 | tool selection, behavior |
+| PIE | gemini-3.5-flash-lite | Change components by class, 1994 to 2003, answered with a table | 2 | tool selection, behavior |
+| PIE | gemini-3.5-flash-lite | Locations of Trees at the first and last time points | 1 | numbers with a source |
+| PIE | gemini-3.5-flash-lite | Alternation against the change between the first and last time points | 2 | numbers with a source |
+| PIE | gemini-3.1-flash-lite | Share of locations with no change, 1994 to 2003 | 2 | tool selection, numbers with a source, behavior |
+| Bahia | gemini-3.5-flash-lite | Area of Savanna Formation in 1990 | 1 | reference numbers |
+| Bahia | gemini-3.5-flash-lite | Area of Savanna Formation in 1990 | 2 | reference numbers |
+| Bahia | gemini-3.5-flash-lite | Gain and loss of Savanna Formation | 1 | numbers with a source |
+| Bahia | gemini-3.5-flash-lite | How Savanna Formation changed | 2 | numbers with a source |
+| Bahia | gemini-3.5-flash-lite | Map of the number of changes | 1 | numbers with a source |
+| Bahia | gemini-3.5-flash-lite | Share of locations with no change, 1995 to 2005, call to a tool that does not exist | 2 | tool selection, reference numbers, behavior |
+| Bahia | gemini-3.1-flash-lite | Share of locations with no change, 1995 to 2005 | 2 | tool selection, reference numbers, numbers with a source, behavior |
+| Bahia | gemini-3.1-flash-lite | Where the Grassland locations went, 1990 to 2020 | 1 | reference numbers |
+| Bahia | gemini-3.1-flash-lite | Where the Grassland locations went, 1990 to 2020 | 2 | reference numbers |
+| Bahia | gemini-3.1-flash-lite | How Savanna Formation changed, in Portuguese | 1 | reference numbers |
+| Bahia | gemini-3.1-flash-lite | How Savanna Formation changed, in Portuguese | 2 | reference numbers |
+| Bahia | gemini-3.1-flash-lite | Trajectories in each time interval | 1 | numbers with a source |
+
+- Tolerance. The reference numbers score accepts a number within the
+  rounding of the decimals shown, or within 0.1% of the reference value
+  when the reference is 100 or more. The grounding check is also tolerant:
+  it accepts the rounding of the decimals shown, or 0.1% of the number of
+  the answer when that number is 100 or more, for equal values, sums and
+  differences of two values, and sums of three values of one column. Years
+  and integers up to 12 are not checked.
+- The three answers that ended with a 503 in western Bahia with
+  `gemini-3.1-flash-lite` lasted 22.8 s, 82.1 s and 30.6 s, times
+  consistent with the automatic retries, three attempts with waits of 5 to
+  30 s. The log does not record the number of attempts.
+- All 12 agent answers to the questions in Portuguese and Spanish in
+  western Bahia passed the language score, with both models.
+- Free tier limits of project antfonseca in Google AI Studio, read on 15
+  November 2026: `gemini-3.1-flash-lite` and `gemini-3.5-flash-lite` both
+  have 15 requests per minute, 250,000 tokens per minute and 500 requests
+  per day. The peak usage over 90 days reached 15 of 15 requests per minute
+  for both models, and 492 and 493 of 500 requests per day.
+- Time and memory of the engine, measured on 15 November 2026 in a new
+  Colab session per dataset, Colab Pro with 51 GB of RAM: the engine runs
+  the first time a module asks for a result, and every later request reads
+  the cache in less than 1 ms. In the evaluation, cell 6.3 runs the engine
+  while it computes the references, so the answers of the agent read the
+  cache.
+
+| Dataset | Engine, s | Cached read | Peak RAM of the session, GB |
+|---|---|---|---|
+| VCR | 14.0 | less than 1 ms | 3.20 |
+| PIE | 6.4 | less than 1 ms | 0.63 |
+| Western Bahia | 32.7 | less than 1 ms | 3.78 |
+
 ### 5. Bounded autonomy with controlled flexibility
 
 - Problem: an agent limited to fixed tools can look rigid, while an agent that
