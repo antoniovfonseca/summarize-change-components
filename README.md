@@ -10,22 +10,19 @@ This repository contains the implementation and data associated with the researc
 
 **Institution:** [Clark University](https://www.clarku.edu/)
 
-**Purpose:**
+**What is QUEST:**
 
-This notebook summarizes the overall change and the class-level changes during time intervals by computing five components: Quantity, Allocation Exchange, Allocation Shift, Alternation Exchange, and Alternation Shift.
+QUEST, which stands for Quantity, Exchange and Shift Through Time, is a framework that summarizes how the classes of a time series of categorical maps change. QUEST computes four analyses:
+
+1. **Class size:** the number of locations of each class at each time point.
+2. **Number of changes:** the number of times each location changes class during the time series, summarized for each time interval, for the whole time series and as a map.
+3. **Trajectories:** the classification of each location into one of five patterns of change during the time series: stable, stable with alternation, direct extent change, extent change with alternation, and extent change with no direct transition.
+4. **Change components:** the decomposition of change into five components, Quantity, Allocation Exchange, Allocation Shift, Alternation Exchange and Alternation Shift, for the whole time series, during each time interval and for each class.
 
 **Data Description:**
 - **Source:** [MapBiomas Project](https://brasil.mapbiomas.org/en/)
 - **Coverage:** Western Bahia, Brazil, 5-year time intervals from 1990 to 2020.
 - **Resolution and Format:** TIF files at 30m resolution.
-
-**Notebook Outline:**
-1. **Environment Setup:** Install required packages, import libraries, mount Google Drive, and set input/output paths.
-2. **Data Preparation:** Define the years, class dictionary, and load and mask raster files.
-3. **Transition Matrix Generation:** Interval matrices, Extent matrix, Sum matrix, and Alternation matrix.
-4. **Change Component Calculation:** Calculate the components of change Quantity, Allocation Exchange, Allocation Shift, Alternation Exchange, and Alternation Shift.
-6. **Trajectory Analysis:** Temporal pattern of  change observed in pixel data over a time series, categorized into four distinct types on the map.
-7. **Number of Changes Analysis:** Calculate the number of pixels that change category and create a raster map that shows the total number of changes for each pixel throughout the time series.
 
 🌍 **Launch the interactive dashboard here (we recommend using Google Chrome browser):**  
 👉 [https://huggingface.co/spaces/antoniovicgf/change-components-dashboard](https://huggingface.co/spaces/antoniovicgf/change-components-dashboard)
