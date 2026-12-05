@@ -34,36 +34,6 @@ This notebook summarizes the overall change and the class-level changes during t
 
 The dataset used in this study is available in the Zenodo repository. You can access it [here](https://doi.org/10.5281/zenodo.15106894).
 
-**Acknowledgements:**
-
-The United States National Aeronautical and Space Administration supported this work through the Land-Cover and Land-Use Change Mission Directorate via the grant 80NSSC23K0508 entitled ["Irrigation as climate-change adaptation in the Cerrado biome of Brazil evaluated with new quantitative methods, socio-economic analysis, and scenario models."](https://lcluc.umd.edu/projects/irrigation-climate-change-adaptation-cerrado-biome-brazil-evaluated-new-quantitative)
-
-
-<img src="https://raw.githubusercontent.com/antoniovfonseca/summarize-change-components/refs/heads/main/logos/nasa_lulc_dark.png" width="150" height="100"> <img src="https://raw.githubusercontent.com/antoniovfonseca/summarize-change-components/refs/heads/main/logos/mapbiomas_geral.png" width="120" height="70">
-          <img src="https://raw.githubusercontent.com/antoniovfonseca/summarize-change-components/refs/heads/main/logos/clark_logo_horizontal.png" width="150" height="70">
-
-<a id="AIdisclosure"></a>
-## AI Use Disclosure
-During the preparation of this work, the author used AI tools in order to generate helper functions and debug visualization scripts. After using these tools, the author reviewed and edited the content as needed and takes full responsibility for the content of the publication.
-
----
-## Citation
-
-If you use this code or methodology in your research, please cite:
-
-> Pontius Jr, R. G., & Fonseca, A. V. (2024). A GIS Method to Summarize Changes Among Classes During a Time Series With an Application to Land Cover in Western Bahia, Brazil. Transactions in GIS. https://doi.org/10.1111/tgis.70136
-
-**BibTeX:**
-```bibtex
-@article{pontius2024gis,
-  title={A GIS Method to Summarize Changes Among Classes During a Time Series With an Application to Land Cover in Western Bahia, Brazil},
-  author={Pontius Jr, Robert Gilmore and Fonseca, Antônio V.},
-  journal={Transactions in GIS},
-  year={2024},
-  doi={10.1111/tgis.70136},
-  url={https://onlinelibrary.wiley.com/doi/full/10.1111/tgis.70136}
-}
-```
 ---
 ## Notebooks
 
@@ -133,3 +103,36 @@ The agent needs a Gemini API key, which you can create in [Google AI Studio](htt
 5. Open the agent notebook in VS Code or JupyterLab with the `quest_agent` kernel.
 6. In cell 2.1, set the input folder to `data/VCR`. The results go to `outputs/` unless you set another folder.
 7. Run the cells in order and ask questions in Section 5.
+
+---
+## Citation
+
+If you use this code or methodology in your research, please cite:
+
+> Pontius Jr, R. G., & Fonseca, A. V. (2024). A GIS Method to Summarize Changes Among Classes During a Time Series With an Application to Land Cover in Western Bahia, Brazil. Transactions in GIS. https://doi.org/10.1111/tgis.70136
+
+**BibTeX:**
+```bibtex
+@article{pontius2024gis,
+  title={A GIS Method to Summarize Changes Among Classes During a Time Series With an Application to Land Cover in Western Bahia, Brazil},
+  author={Pontius Jr, Robert Gilmore and Fonseca, Antônio V.},
+  journal={Transactions in GIS},
+  year={2024},
+  doi={10.1111/tgis.70136},
+  url={https://onlinelibrary.wiley.com/doi/full/10.1111/tgis.70136}
+}
+```
+
+---
+**Acknowledgements:**
+
+The United States National Aeronautical and Space Administration supported this work through the Land-Cover and Land-Use Change Mission Directorate via the grant 80NSSC23K0508 entitled ["Irrigation as climate-change adaptation in the Cerrado biome of Brazil evaluated with new quantitative methods, socio-economic analysis, and scenario models."](https://lcluc.umd.edu/projects/irrigation-climate-change-adaptation-cerrado-biome-brazil-evaluated-new-quantitative)
+
+
+<img src="https://raw.githubusercontent.com/antoniovfonseca/summarize-change-components/refs/heads/main/logos/nasa_lulc_dark.png" width="150" height="100"> <img src="https://raw.githubusercontent.com/antoniovfonseca/summarize-change-components/refs/heads/main/logos/mapbiomas_geral.png" width="120" height="70">
+          <img src="https://raw.githubusercontent.com/antoniovfonseca/summarize-change-components/refs/heads/main/logos/clark_logo_horizontal.png" width="150" height="70">
+
+---
+<a id="AIdisclosure"></a>
+## AI Use Disclosure
+During the preparation of this work, the author used AI tools in order to generate helper functions and debug visualization scripts. After using these tools, the author reviewed and edited the content as needed and takes full responsibility for the content of the publication.
