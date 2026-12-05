@@ -70,7 +70,7 @@ This environment runs the QUEST notebooks. The QUEST agent uses its own environm
 ---
 ## Run the QUEST agent
 
-The agent needs a Gemini API key, which you can create in [Google AI Studio](https://aistudio.google.com/apikey), and one GeoTIFF per time point, all on the same grid. The file names follow a prefix, the year and a suffix, such as `vcr_1990.tif`. The file `notebooks/v3/requirements_agent.txt` lists the package versions used to test the agent.
+The agent needs a Gemini API key, which you can create in [Google AI Studio](https://aistudio.google.com/apikey), and one GeoTIFF per time point, all on the same grid. The file names follow a prefix, the year and a suffix, such as `vcr_1990.tif`. The file `notebooks/v3/requirements_agent.txt` lists the versions of the packages that the notebook imports, which cell 1.1 installs in Colab. The file `notebooks/v3/requirements_agent_lock.txt` lists the full environment used to test the agent, with every dependency, for running on your computer.
 
 ### In Google Colab
 
@@ -91,7 +91,7 @@ The agent needs a Gemini API key, which you can create in [Google AI Studio](htt
    ```bash
    conda create -n quest_agent python=3.13
    conda activate quest_agent
-   pip install -r notebooks/v3/requirements_agent.txt
+   pip install -r notebooks/v3/requirements_agent_lock.txt
    pip install ipykernel
    ```
 3. Create the file `notebooks/v3/.env` with your key:
